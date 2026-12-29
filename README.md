@@ -73,6 +73,7 @@ Only if you have time. In `api/app.py`, serve two endpoints (FastAPI is set up f
 - `GET /summary`: total revenue, the busiest hour and the top 3 items
 - `GET /items/{name}`: how many of that item were sold, and the revenue from it
 
+**Part C (API): done.** `GET /summary` and `GET /items/{name}` are in `api/app.py`. Run the server with the last command above, then open `http://127.0.0.1:8000/summary` or `http://127.0.0.1:8000/items/samosa`.
 ## Part D: Forecast next week (required)
 
 Write the functions in `canteen/forecast.py`:
