@@ -1,3 +1,15 @@
+# Canteen food waste: Sanika Gotarne's solution
+
+This project cleans canteen order data, answers the manager's questions in SQL and forecasts what to cook next week.
+
+- Clean orders: 3028 of 3451 rows
+- Total revenue: ₹177,528
+- Busiest hour: 12:00 to 1:00 pm
+- Top item: Paneer Roll (556 sold)
+- Forecast error: 3.17 (simple guess: 4.01)
+
+---
+
 # AZ4C Campus Assignment, Level 1: Canteen food waste
 
 Welcome. This is your Level 1 assignment for AZ4C's campus drive. It should take **about 8 to 10 hours**, and you
