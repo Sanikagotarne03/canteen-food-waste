@@ -85,7 +85,7 @@ Then open:
 
 - <http://127.0.0.1:8000/summary>
 - <http://127.0.0.1:8000/items/samosa>
-- <http://127.0.0.1:8000/docs> (a page for trying the endpoints)
+- <http://127.0.0.1:8000/items/pizza> (not on the menu, so it returns a 404 error)
 
 Press `Ctrl + C` to stop the server.
 
