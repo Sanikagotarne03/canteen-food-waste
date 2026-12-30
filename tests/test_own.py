@@ -44,3 +44,13 @@ def test_day_with_no_orders_counts_as_zero():
     mondays = [datetime(2026, 8, 3, 12), datetime(2026, 8, 17, 12)]
     orders = [order(day, qty=8) for day in mondays] + [order(datetime(2026, 8, 30, 12))]
     assert forecast(orders, days=1) == {"2026-08-31": {"Samosa": 4}}
+    
+def test_row_with_missing_field_is_dropped():
+    assert clean([row("A", payment=None)], MENU) == []
+
+
+def test_api_returns_404_for_item_not_on_menu():
+    from fastapi.testclient import TestClient
+    from api.app import app
+
+    assert TestClient(app).get("/items/pizza").status_code == 404
