@@ -9,7 +9,7 @@ Wednesday averages 123.2 items and Sunday only 28.6. Demand is growing: the last
 ## 2. The methods I compared
 
 I hid my last 7 days (28 August to 3 September), forecast them from the earlier weeks, and measured the
-error with `mae()`. I repeated this for two earlier weeks. `python compare.py` reproduces these numbers.
+error with `mae()`. I repeated this for two earlier weeks. `python compare.py` reproduces the weekly numbers, and `python avg.py` adds the averages.
 
 | Method | How it works | 28 Aug | 21 Aug | 14 Aug | Average |
 | --- | --- | --- | --- | --- | --- |

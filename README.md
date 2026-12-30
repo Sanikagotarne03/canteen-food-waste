@@ -166,6 +166,8 @@ python sql/load_db.py
 python sql/run_queries.py
 python compare.py
 python -m uvicorn api.app:app --reload
+python compare.py
+python avg.py
 ```
 
 Print the cooking plan for next week:
