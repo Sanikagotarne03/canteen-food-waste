@@ -73,7 +73,22 @@ Only if you have time. In `api/app.py`, serve two endpoints (FastAPI is set up f
 - `GET /summary`: total revenue, the busiest hour and the top 3 items
 - `GET /items/{name}`: how many of that item were sold, and the revenue from it
 
-**Part C (API): done.** `GET /summary` and `GET /items/{name}` are in `api/app.py`. Run the server with the last command above, then open `http://127.0.0.1:8000/summary` or `http://127.0.0.1:8000/items/samosa`.
+**Status: done.** To run it, from the project folder:
+
+```bash
+pip install -r requirements.txt
+python data/generate.py --me your.email@example.com
+python -m uvicorn api.app:app --reload
+```
+
+Then open:
+
+- <http://127.0.0.1:8000/summary>
+- <http://127.0.0.1:8000/items/samosa>
+- <http://127.0.0.1:8000/docs> (a page for trying the endpoints)
+
+Press `Ctrl + C` to stop the server.
+
 ## Part D: Forecast next week (required)
 
 Write the functions in `canteen/forecast.py`:
@@ -153,6 +168,12 @@ python compare.py
 python -m uvicorn api.app:app --reload
 ```
 
+Print the cooking plan for next week:
+
+```bash
+python -c "from canteen.analysis import *; from canteen.forecast import forecast, cooking_plan; o=clean(load_orders('data/orders.csv'), load_menu('data/menu.csv')); print('\n'.join(cooking_plan(forecast(o))))"
+```
+
 API: open `/summary` or `/items/samosa` at `http://127.0.0.1:8000`.
 
 ### What I found hard and how I solved it
@@ -160,11 +181,13 @@ API: open `/summary` or `/items/samosa` at `http://127.0.0.1:8000`.
 - The data had duplicate and broken rows. `clean` removes them before any analysis.
 - Dates came in two formats. A helper tries each one and rejects anything else.
 - Item names were typed in different ways, so I tidy them to match the menu.
+- A row with a missing field made the code crash, so `clean` now drops such rows.
 
 ### What I would improve with more time
 
 - Test the methods on more hidden weeks.
 - Add holidays and exam days, if that data were available.
+- Handle growth better, since a 4-week average lags behind rising demand.
 
 ### How I used AI tools
 
