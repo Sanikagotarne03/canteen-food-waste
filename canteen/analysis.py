@@ -46,6 +46,8 @@ def clean_row(row: dict, menu: dict[str, dict]) -> dict | None:
         return None
     return {"order_id": row["order_id"], "ts": ts, "student_id": row["student_id"],
             "item": item, "qty": qty, "payment": payment, "price": menu[item]["price"]}
+    if None in row.values():
+        return None
 
 def load_menu(path: str | Path) -> dict[str, dict]:
     """The menu as {item: {"category": str, "price": float}}. Done for you."""
